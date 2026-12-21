@@ -128,23 +128,31 @@ em{font-style:italic;color:var(--grafite-2)}
 
 /* escrita */
 .texto-destaque{
-  border:1px solid var(--linha);padding:clamp(22px,3.4vw,38px);
-  display:block;text-decoration:none;color:inherit;transition:border-color .2s,background-color .2s;
+  border:1px solid var(--linha);padding:clamp(20px,2.8vw,32px);
+  display:grid;grid-template-columns:1fr;gap:clamp(18px,2.6vw,30px);align-items:start;
 }
-.texto-destaque:hover{border-color:var(--grafite-2);background:rgba(255,255,255,.35)}
+@media(min-width:760px){.texto-destaque{grid-template-columns:minmax(220px,32%) 1fr;gap:clamp(24px,3vw,38px)}}
+.texto-destaque .capa{border:1px solid var(--linha);overflow:hidden;line-height:0;background:#eceae3}
+.texto-destaque .capa img{display:block;width:100%;height:auto}
 .texto-destaque .selo{
   font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.11em;
   text-transform:uppercase;color:var(--suave);display:block;
 }
 .texto-destaque h3{
-  font-weight:300;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.16;
-  letter-spacing:-.01em;margin:.7rem 0 .4rem;
+  font-weight:300;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.16;
+  letter-spacing:-.01em;margin:.6rem 0 .35rem;
 }
-.texto-destaque .linha-fina{font-size:1rem;color:var(--grafite-2);max-width:54ch}
+.texto-destaque h3 a{color:var(--grafite);text-decoration:none;border-bottom:1px solid var(--linha)}
+.texto-destaque h3 a:hover{color:var(--verde);border-color:var(--verde)}
+.texto-destaque .linha-fina{font-size:1rem;color:var(--grafite-2);margin-bottom:1.1rem}
+.texto-destaque .abre{font-size:.97rem;line-height:1.62}
+.texto-destaque .sinopse{font-size:.92rem;line-height:1.6;color:var(--grafite-2);margin-top:.8rem}
 .texto-destaque .ler{
   font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--verde);margin-top:1.3rem;display:block;
+  text-transform:uppercase;color:var(--verde);margin-top:1.3rem;display:inline-block;
+  text-decoration:none;border-bottom:1px solid transparent;
 }
+.texto-destaque .ler:hover{border-color:var(--verde)}
 .mais-textos{
   font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--suave);margin-top:1rem;
@@ -223,7 +231,6 @@ footer .verde{color:var(--verde)}
     <div class="regua"></div>
 
     <section id="sobre">
-      <h2>Sobre</h2>
       <div class="colunas">
         <div>
           <div class="bloco">
@@ -247,7 +254,6 @@ footer .verde{color:var(--verde)}
         </div>
 
         <div id="contato">
-          <h2>Contato</h2>
           <ul class="contatos">
             <li><span class="rotulo">Email</span><a href="mailto:silva.mateus@gmail.com">silva.mateus@gmail.com</a></li>
             <li><span class="rotulo">LinkedIn</span><a href="https://linkedin.com/in/matferr" target="_blank" rel="noopener">linkedin.com/in/matferr</a></li>
@@ -264,7 +270,6 @@ footer .verde{color:var(--verde)}
     <div class="regua"></div>
 
     <section id="graficos">
-      <h2>Gráficos</h2>
       <div class="graficos">
 
         <figure class="placa">
@@ -301,13 +306,19 @@ footer .verde{color:var(--verde)}
     <div class="regua"></div>
 
     <section id="escrita">
-      <h2>Escrita</h2>
-      <a class="texto-destaque" href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">
-        <span class="selo">Substack · 16 de dezembro de 2026</span>
-        <h3>A estética dos outros</h3>
-        <p class="linha-fina">O PT, os memes e a captura dos extremos.</p>
-        <span class="ler">Ler no Substack ↗</span>
-      </a>
+      <article class="texto-destaque">
+        <div class="capa">
+          <img src="https://substack-post-media.s3.amazonaws.com/public/images/9e09172b-a9f5-4b95-985a-7e64cf2ead69_640x662.png" alt="Imagem que ilustra o artigo A estética dos outros" width="640" height="662" loading="lazy" onerror="var c=this.closest('.capa');if(c)c.remove()"/>
+        </div>
+        <div>
+          <span class="selo">Substack · 16 de dezembro de 2026</span>
+          <h3><a href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">A estética dos outros</a></h3>
+          <p class="linha-fina">O PT, os memes e a captura dos extremos.</p>
+          <p class="abre">André Singer escreveu que o subproletariado brasileiro quer mudança, não ruptura. Para quem vive sem reserva, a desordem é cara. Uma crise, uma greve, um surto de preços podem desfazer o que levou uma vida para juntar.</p>
+          <p class="sinopse">O lulismo entendeu essa demanda por ordem e a juntou à promessa de transformação, mas o presidencialismo de coalizão não tem rosto, e é aí que entra a imagem. O texto percorre os memes que põem Lula em pose de líder autoritário, entre estrelas vermelhas, louros romanos e iconografia soviética, e pergunta o que essa apropriação faz com os extremos. A hipótese é que ela funciona como válvula, gastando na forma parte da pressão por ruptura. A ressalva vem no fim, porque deslocar o símbolo não apaga a ideia que o sustenta, e a fascinação pela força ensina a desejá-la antes de perguntar para que serve.</p>
+          <a class="ler" href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">Ler no Substack ↗</a>
+        </div>
+      </article>
       <p class="mais-textos">Os próximos saem em <a href="https://substack.com/@mateusfgoias" target="_blank" rel="noopener">substack.com/@mateusfgoias</a></p>
     </section>
 
