@@ -131,7 +131,10 @@ em{font-style:italic;color:var(--grafite-2)}
   border:1px solid var(--linha);padding:clamp(20px,2.8vw,32px);
   display:grid;grid-template-columns:1fr;gap:clamp(18px,2.6vw,30px);align-items:start;
 }
-@media(min-width:760px){.texto-destaque{grid-template-columns:minmax(220px,32%) 1fr;gap:clamp(24px,3vw,38px)}}
+@media(min-width:760px){.texto-destaque{grid-template-columns:minmax(220px,32%) 1fr;gap:clamp(24px,3vw,38px)}
+  .texto-destaque.largo{grid-template-columns:1fr}}
+.texto-destaque.largo .capa{max-width:760px}
+.texto-destaque + .texto-destaque{margin-top:clamp(22px,3vw,34px)}
 .texto-destaque .capa{border:1px solid var(--linha);overflow:hidden;line-height:0;background:#eceae3}
 .texto-destaque .capa img{display:block;width:100%;height:auto}
 .texto-destaque .selo{
@@ -317,6 +320,19 @@ footer .verde{color:var(--verde)}
           <p class="abre">André Singer escreveu que o subproletariado brasileiro quer mudança, não ruptura. Para quem vive sem reserva, a desordem é cara. Uma crise, uma greve, um surto de preços podem desfazer o que levou uma vida para juntar.</p>
           <p class="sinopse">O lulismo entendeu essa demanda por ordem e a juntou à promessa de transformação, mas o presidencialismo de coalizão não tem rosto, e é aí que entra a imagem. O texto percorre os memes que põem Lula em pose de líder autoritário, entre estrelas vermelhas, louros romanos e iconografia soviética, e pergunta o que essa apropriação faz com os extremos. A hipótese é que ela funciona como válvula, gastando na forma parte da pressão por ruptura. A ressalva vem no fim, porque deslocar o símbolo não apaga a ideia que o sustenta, e a fascinação pela força ensina a desejá-la antes de perguntar para que serve.</p>
           <a class="ler" href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">Ler no Substack ↗</a>
+        </div>
+      </article>
+      <article class="texto-destaque largo">
+        <div class="capa">
+          <img src="tcc-salvador.jpg" alt="Gráfico de barras com candidatos e eleitos em Salvador, 2016 e 2020, separados entre pardos ou pretos e brancos" width="1200" height="634" loading="lazy"/>
+        </div>
+        <div>
+          <span class="selo">Trabalho de conclusão de curso · Ciências Sociais, UFG</span>
+          <h3><a href="TFC_Conpex_2026.pdf" target="_blank" rel="noopener">Nação e conflito</a></h3>
+          <p class="linha-fina">Participação política e etnicidade nas câmaras municipais de Salvador, São Gabriel da Cachoeira e São Paulo.</p>
+          <p class="abre">O trabalho olha para quem se candidata e quem se elege nas câmaras municipais, com os dados de raça e cor do TSE de 2016 e 2020, os primeiros pleitos com declaração obrigatória. As três cidades foram escolhidas pelo perfil da população, indígena em São Gabriel da Cachoeira, negra em Salvador, e o maior colégio eleitoral do país em São Paulo.</p>
+          <p class="sinopse">O achado central está na comparação entre Salvador e São Paulo. Em Salvador, em 2020, foram 1.275 candidatos pretos e pardos contra 259 brancos, e ainda assim um candidato branco tinha mais que o dobro de chance de se eleger, 5,0% contra 2,4%. Em São Paulo a distância é a mesma, 3,4% contra 1,5%. Ser maioria na cidade e maioria entre as candidaturas não muda a taxa de conversão em cadeira. A conclusão aponta menos para falta de candidatura e mais para o que vem antes dela, o acesso ao fundo partidário e eleitoral e a desigualdade de renda. Os eleitos negros de 2020 se sustentaram sobretudo com recursos próprios e doações de pessoas físicas.</p>
+          <a class="ler" href="TFC_Conpex_2026.pdf" target="_blank" rel="noopener">Ver a apresentação em PDF ↗</a>
         </div>
       </article>
       <p class="mais-textos">Os próximos saem em <a href="https://substack.com/@mateusfgoias" target="_blank" rel="noopener">substack.com/@mateusfgoias</a></p>
