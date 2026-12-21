@@ -156,6 +156,29 @@ em{font-style:italic;color:var(--grafite-2)}
   text-decoration:none;border-bottom:1px solid transparent;
 }
 .texto-destaque .ler:hover{border-color:var(--verde)}
+/* lupa */
+.placa .quadro,.texto-destaque .capa{transition:border-color .25s ease,box-shadow .25s ease}
+.placa:hover .quadro,.texto-destaque:hover .capa{border-color:var(--grafite-2);box-shadow:0 10px 30px rgba(35,37,42,.13)}
+.placa .quadro img,.placa .quadro video,.texto-destaque .capa img{cursor:zoom-in}
+.lupa{
+  position:fixed;inset:0;background:var(--papel);display:none;z-index:60;
+  padding:clamp(12px,2.6vw,34px);
+}
+.lupa.aberta{display:block}
+.lupa .palco{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:auto}
+.lupa .peca{
+  max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+  cursor:zoom-in;box-shadow:0 12px 44px rgba(35,37,42,.2);border:1px solid var(--linha);
+}
+.lupa .palco.real{display:block}
+.lupa .palco.real .peca{max-width:none;max-height:none;cursor:zoom-out;margin:0 auto}
+.lupa .fechar{
+  position:fixed;top:10px;right:16px;z-index:2;background:none;border:0;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--suave);padding:8px;
+}
+.lupa .fechar:hover{color:var(--verde)}
+
 /* contatos */
 .contatos{list-style:none}
 .contatos li{
@@ -279,7 +302,7 @@ footer .verde{color:var(--verde)}
 
         <figure class="placa">
           <div class="quadro">
-            <img src="g-eleitoral.jpg" alt="Mapa de pontos do Brasil com os votos para deputado estadual em 2026, PT em vermelho e PL em azul" width="1400" height="1554" loading="lazy"/>
+            <img src="g-eleitoral.jpg" data-grande="g-eleitoral-g.jpg" alt="Mapa de pontos do Brasil com os votos para deputado estadual em 2026, PT em vermelho e PL em azul" width="1400" height="1554" loading="lazy"/>
           </div>
           <span class="titulo">Votos para deputado estadual em 2026, PT × PL</span>
           <p>Cada ponto vale cerca de 30 votos nominais, espalhados pelos setores censitários de cada município conforme a população. Vermelho é PT, azul é PL.</p>
@@ -288,7 +311,7 @@ footer .verde{color:var(--verde)}
 
         <figure class="placa">
           <div class="quadro">
-            <img src="g-industria.jpg" alt="Dois gráficos de linha, a participação da indústria de transformação no PIB e o salário mínimo real, de 1964 a 2025" width="1400" height="1145" loading="lazy"/>
+            <img src="g-industria.jpg" data-grande="g-industria-g.jpg" alt="Dois gráficos de linha, a participação da indústria de transformação no PIB e o salário mínimo real, de 1964 a 2025" width="1400" height="1145" loading="lazy"/>
           </div>
           <span class="titulo">Indústria e salário mínimo real, 1964–2025</span>
           <p>A participação da indústria de transformação no PIB encolhe ao longo de seis décadas, enquanto o salário mínimo real se recupera a partir de 2007. A série da indústria troca de metodologia em 1995, então os dois trechos não se comparam.</p>
@@ -356,10 +379,47 @@ footer .verde{color:var(--verde)}
       else{v.pause();}
     });
   },{threshold:0.35});
-  vs.forEach(function(v){
-    io.observe(v);
-    v.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});
+  vs.forEach(function(v){io.observe(v);});
+})();
+</script>
+
+<script>
+(function(){
+  var alvos=[].slice.call(document.querySelectorAll('.placa .quadro img, .placa .quadro video, .texto-destaque .capa img'));
+  if(!alvos.length) return;
+  var cena=document.createElement('div');
+  cena.className='lupa';
+  cena.innerHTML='<button class="fechar" type="button" aria-label="Fechar">Fechar ✕</button><div class="palco"></div>';
+  document.body.appendChild(cena);
+  var palco=cena.querySelector('.palco');
+  function fechar(){
+    cena.classList.remove('aberta');
+    palco.classList.remove('real');
+    palco.innerHTML='';
+    document.documentElement.style.overflow='';
+  }
+  function abrir(el){
+    var c=el.cloneNode(true);
+    c.removeAttribute('loading'); c.removeAttribute('onerror'); c.removeAttribute('data-auto');
+    var g=el.getAttribute('data-grande');
+    if(g&&c.tagName==='IMG'){c.removeAttribute('width');c.removeAttribute('height');c.src=g;}
+    c.className='peca';
+    if(c.tagName==='VIDEO'){c.muted=true;c.loop=true;c.controls=true;c.playsInline=true;c.preload='auto';}
+    palco.classList.remove('real');
+    palco.innerHTML=''; palco.appendChild(c);
+    cena.classList.add('aberta');
+    document.documentElement.style.overflow='hidden';
+    if(c.tagName==='VIDEO'){var t=c.play(); if(t&&t.catch) t.catch(function(){});}
+    c.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(c.tagName==='IMG') palco.classList.toggle('real');
+    });
+  }
+  alvos.forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();abrir(el);});
   });
+  cena.addEventListener('click',fechar);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')fechar();});
 })();
 </script>
 </body>
