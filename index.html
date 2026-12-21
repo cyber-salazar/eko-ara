@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="color-scheme" content="light only"/>
 <title>Mateus Ferreira — Análise de Dados &amp; Sociologia Aplicada</title>
-<meta name="claude:search" content="Site pessoal de uma página, em português, de um analista de dados e sociólogo. Abre com um retrato grande do autor ao lado do nome, seguido de um desenho de uma figura humana alcançando uma rosa dos ventos, de um texto de trajetória profissional de uma seção com gráficos e mapas de dados eleitorais, industriais e de energia, e de uma lista de contatos (email, LinkedIn, GitHub, Instagram, Substack e Lattes). Visual de papel texturizado e grafite, tipografia serifada com rótulos em monoespaçada. Portfólio minimalista, cartão de visita digital."/>
+<meta name="claude:search" content="Site pessoal de uma página, em português, de um analista de dados e sociólogo. Abre com o nome, um retrato grande do autor e um gráfico animado de energia renovável, seguidos de um texto de trajetória profissional de uma seção com gráficos e mapas de dados eleitorais, industriais e de energia, e de uma lista de contatos (email, LinkedIn, GitHub, Instagram, Substack e Lattes). Visual de papel texturizado e grafite, tipografia serifada com rótulos em monoespaçada. Portfólio minimalista, cartão de visita digital."/>
 <meta name="description" content="Análise de dados aplicada à gestão pública, campanhas eleitorais e mandatos parlamentares."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://eko-ara.com"/>
@@ -78,27 +78,6 @@ nav a{
 }
 nav a:hover{color:var(--grafite);border-color:var(--verde)}
 
-/* desenho */
-.desenho{position:relative;margin:clamp(6px,2vw,22px) 0 clamp(10px,3vw,30px)}
-.desenho img{
-  display:block;width:100%;height:auto;
-  mix-blend-mode:multiply;
-}
-.desenho .estreita{display:none}
-@media(max-width:720px){
-  .desenho .larga{display:none}
-  .desenho .estreita{display:block}
-}
-
-/* identificação */
-.nome{
-  font-weight:300;font-size:clamp(2.3rem,6.4vw,4rem);line-height:1.04;
-  letter-spacing:-.012em;margin-bottom:.35rem;
-}
-.papel{
-  font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--grafite-2);
-}
 .regua{height:1px;background:var(--linha);margin:clamp(26px,4vw,44px) 0}
 
 /* texto */
@@ -119,18 +98,19 @@ strong{font-weight:500;color:var(--grafite)}
 em{font-style:italic;color:var(--grafite-2)}
 
 /* abertura */
-.abertura{
-  display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,34px);
-  align-items:center;margin:clamp(14px,3vw,34px) 0 clamp(18px,3vw,30px);
+.topo-nome{margin:clamp(12px,2.6vw,30px) 0 clamp(16px,2.4vw,26px)}
+.topo-nome .local{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--suave);margin-top:.75rem;
 }
-@media(min-width:800px){.abertura{grid-template-columns:minmax(300px,42%) 1fr;gap:clamp(30px,4vw,56px)}}
+.abertura{display:grid;grid-template-columns:1fr;gap:clamp(22px,3vw,34px);align-items:start}
+@media(min-width:800px){.abertura{grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,38px)}}
 .retrato{border:1px solid var(--linha);overflow:hidden;line-height:0}
 .retrato img{display:block;width:100%;height:auto}
-.abertura .nome{margin-bottom:.5rem}
-.abertura .local{
-  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--suave);margin-top:1.1rem;
-}
+.assinatura{margin:clamp(34px,5vw,60px) 0 0}
+.assinatura img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.assinatura .estreita{display:none}
+@media(max-width:720px){.assinatura .larga{display:none}.assinatura .estreita{display:block}}
 
 /* gráficos */
 .graficos{display:grid;gap:clamp(30px,4vw,52px);grid-template-columns:1fr;margin-top:.4rem}
@@ -193,23 +173,25 @@ footer .verde{color:var(--verde)}
 
 <main>
   <div class="wrap">
-    <div class="abertura">
-      <div class="retrato">
-        <img src="retrato.jpg" alt="Retrato de Mateus Ferreira" width="920" height="920" fetchpriority="high"/>
-      </div>
-      <div>
-        <h1 class="nome">Mateus Ferreira</h1>
-        <p class="papel">Análise de Dados &amp; Sociologia Aplicada</p>
-        <p class="local">Goiânia, GO · Brasil</p>
-      </div>
+    <div class="topo-nome">
+      <h1 class="nome">Mateus Ferreira</h1>
+      <p class="papel">Análise de Dados &amp; Sociologia Aplicada</p>
+      <p class="local">Goiânia, GO · Brasil</p>
     </div>
 
-    <div class="regua"></div>
-
-    <figure class="desenho">
-      <img class="larga" src="hero.jpg" alt="Figura humana alcançando uma rosa dos ventos" width="1500" height="500" loading="lazy"/>
-      <img class="estreita" src="hero-mobile.jpg" alt="Figura humana alcançando uma rosa dos ventos" width="660" height="500" loading="lazy"/>
-    </figure>
+    <div class="abertura">
+      <div class="retrato">
+        <img src="retrato.jpg" alt="Retrato de Mateus Ferreira" width="820" height="1024" fetchpriority="high"/>
+      </div>
+      <figure class="placa">
+        <div class="quadro">
+          <video src="g-energia.mp4" poster="g-energia.jpg" width="720" height="900" muted loop playsinline preload="metadata" data-auto aria-label="Animação com o ranking dos países do G20 por percentual de eletricidade renovável, de 1985 a 2024"></video>
+        </div>
+        <span class="titulo">A energia mais limpa do G20, 1985–2024</span>
+        <p>O ranking dos países do G20 pelo percentual de eletricidade renovável, ano a ano. O Brasil fica em primeiro o tempo todo.</p>
+        <span class="fonte">Fonte · Our World in Data, Ember e Energy Institute</span>
+      </figure>
+    </div>
 
     <div class="regua"></div>
 
@@ -260,20 +242,20 @@ footer .verde{color:var(--verde)}
 
         <figure class="placa">
           <div class="quadro">
+            <video src="g-empregos.mp4" poster="g-empregos.jpg" width="1080" height="1080" muted loop playsinline preload="none" data-auto aria-label="Animação do mapa do Brasil com os empregos industriais por hexágono, de 1985 a 2025"></video>
+          </div>
+          <span class="titulo">Os empregos industriais do Brasil, 1985–2025</span>
+          <p>Vínculos formais na indústria de transformação, agrupados em hexágonos de cerca de 38 km. A altura e a cor da barra medem os empregos de cada hexágono.</p>
+          <span class="fonte">Fonte · RAIS e MTE, via Base dos Dados</span>
+        </figure>
+
+        <figure class="placa">
+          <div class="quadro">
             <img src="g-eleitoral.jpg" alt="Mapa de pontos do Brasil com os votos para deputado estadual em 2026, PT em vermelho e PL em azul" width="1400" height="1554" loading="lazy"/>
           </div>
           <span class="titulo">Votos para deputado estadual em 2026, PT × PL</span>
           <p>Cada ponto vale cerca de 30 votos nominais, espalhados pelos setores censitários de cada município conforme a população. Vermelho é PT, azul é PL.</p>
           <span class="fonte">Fonte · TSE e IBGE, Censo 2022</span>
-        </figure>
-
-        <figure class="placa">
-          <div class="quadro">
-            <video src="g-energia.mp4" poster="g-energia.jpg" width="720" height="900" muted loop playsinline preload="none" data-auto aria-label="Animação com o ranking dos países do G20 por percentual de eletricidade renovável, de 1985 a 2024"></video>
-          </div>
-          <span class="titulo">A energia mais limpa do G20, 1985–2024</span>
-          <p>O ranking dos países do G20 pelo percentual de eletricidade renovável, ano a ano. O Brasil fica em primeiro o tempo todo.</p>
-          <span class="fonte">Fonte · Our World in Data, Ember e Energy Institute</span>
         </figure>
 
         <figure class="placa">
@@ -285,17 +267,13 @@ footer .verde{color:var(--verde)}
           <span class="fonte">Fonte · IPEADATA e IBGE</span>
         </figure>
 
-        <figure class="placa">
-          <div class="quadro">
-            <video src="g-empregos.mp4" poster="g-empregos.jpg" width="1080" height="1080" muted loop playsinline preload="none" data-auto aria-label="Animação do mapa do Brasil com os empregos industriais por hexágono, de 1985 a 2025"></video>
-          </div>
-          <span class="titulo">Os empregos industriais do Brasil, 1985–2025</span>
-          <p>Vínculos formais na indústria de transformação, agrupados em hexágonos de cerca de 38 km. A altura e a cor da barra medem os empregos de cada hexágono.</p>
-          <span class="fonte">Fonte · RAIS e MTE, via Base dos Dados</span>
-        </figure>
-
       </div>
     </section>
+
+    <figure class="assinatura">
+      <img class="larga" src="hero.jpg" alt="Figura humana alcançando uma rosa dos ventos" width="1500" height="500" loading="lazy"/>
+      <img class="estreita" src="hero-mobile.jpg" alt="Figura humana alcançando uma rosa dos ventos" width="660" height="500" loading="lazy"/>
+    </figure>
 
     <footer>
       <span><span class="verde">eko-ara</span>.com</span>
