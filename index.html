@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="color-scheme" content="light only"/>
 <title>Mateus Ferreira — Análise de Dados &amp; Sociologia Aplicada</title>
-<meta name="claude:search" content="Site pessoal de uma página, em português, de um analista de dados e sociólogo. Abre com o nome, um retrato grande do autor e um gráfico animado de energia renovável, seguidos de um texto de trajetória profissional de uma seção com gráficos e mapas de dados eleitorais, industriais e de energia, e de uma lista de contatos (email, LinkedIn, GitHub, Instagram, Substack e Lattes). Visual de papel texturizado e grafite, tipografia serifada com rótulos em monoespaçada. Portfólio minimalista, cartão de visita digital."/>
+<meta name="claude:search" content="Site pessoal de uma página, em português, de um analista de dados e sociólogo. Abre com o nome, um retrato grande do autor e um gráfico animado de energia renovável, seguidos de um texto de trajetória profissional de uma seção com gráficos e mapas de dados eleitorais, industriais e de energia, de uma chamada para o texto mais recente do autor no Substack e de uma lista de contatos (email, LinkedIn, GitHub, Instagram, Substack e Lattes). Visual de papel texturizado e grafite, tipografia serifada com rótulos em monoespaçada. Portfólio minimalista, cartão de visita digital."/>
 <meta name="description" content="Análise de dados aplicada à gestão pública, campanhas eleitorais e mandatos parlamentares."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://eko-ara.com"/>
@@ -126,6 +126,32 @@ em{font-style:italic;color:var(--grafite-2)}
   text-transform:uppercase;color:var(--suave);margin-top:.5rem;display:block;
 }
 
+/* escrita */
+.texto-destaque{
+  border:1px solid var(--linha);padding:clamp(22px,3.4vw,38px);
+  display:block;text-decoration:none;color:inherit;transition:border-color .2s,background-color .2s;
+}
+.texto-destaque:hover{border-color:var(--grafite-2);background:rgba(255,255,255,.35)}
+.texto-destaque .selo{
+  font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--suave);display:block;
+}
+.texto-destaque h3{
+  font-weight:300;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.16;
+  letter-spacing:-.01em;margin:.7rem 0 .4rem;
+}
+.texto-destaque .linha-fina{font-size:1rem;color:var(--grafite-2);max-width:54ch}
+.texto-destaque .ler{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--verde);margin-top:1.3rem;display:block;
+}
+.mais-textos{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--suave);margin-top:1rem;
+}
+.mais-textos a{color:var(--suave);border-bottom:1px solid var(--linha)}
+.mais-textos a:hover{color:var(--verde);border-color:var(--verde)}
+
 /* contatos */
 .contatos{list-style:none}
 .contatos li{
@@ -165,6 +191,7 @@ footer .verde{color:var(--verde)}
       <ul>
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#graficos">Gráficos</a></li>
+        <li><a href="#escrita">Escrita</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -268,6 +295,20 @@ footer .verde{color:var(--verde)}
         </figure>
 
       </div>
+    </section>
+
+
+    <div class="regua"></div>
+
+    <section id="escrita">
+      <h2>Escrita</h2>
+      <a class="texto-destaque" href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">
+        <span class="selo">Substack · 16 de dezembro de 2026</span>
+        <h3>A estética dos outros</h3>
+        <p class="linha-fina">O PT, os memes e a captura dos extremos.</p>
+        <span class="ler">Ler no Substack ↗</span>
+      </a>
+      <p class="mais-textos">Os próximos saem em <a href="https://substack.com/@mateusfgoias" target="_blank" rel="noopener">substack.com/@mateusfgoias</a></p>
     </section>
 
     <figure class="assinatura">
