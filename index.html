@@ -119,6 +119,8 @@ em{font-style:italic;color:var(--grafite-2)}
 .placa .quadro{border:1px solid var(--linha);overflow:hidden;line-height:0}
 .placa img,.placa video{display:block;width:100%;height:auto}
 .placa video{cursor:pointer}
+.placa .quadro a img{cursor:pointer}
+.placa .titulo a{color:inherit}
 .placa .titulo{display:block;font-size:1.02rem;line-height:1.32;margin-top:.8rem}
 .placa p{font-size:.92rem;line-height:1.52;color:var(--grafite-2);margin-top:.35rem;max-width:54ch}
 .placa .fonte{
@@ -327,6 +329,15 @@ footer .verde{color:var(--verde)}
           <span class="fonte">Fonte · IPEADATA e IBGE</span>
         </figure>
 
+  <figure class="placa">
+          <div class="quadro">
+            <a href="mapa-prefeitos-goias.html"><img src="g-prefeitos.jpg" alt="Mapa de Goiás com um imóvel por município, em vermelho onde o PT venceu o 2º turno de 2026 e em azul onde perdeu" width="1006" height="640" loading="lazy"/></a>
+          </div>
+          <span class="titulo"><a href="mapa-prefeitos-goias.html">Cidade dos prefeitos de Goiás · abrir o mapa</a></span>
+          <p>Mapa interativo dos 246 municípios, com o voto para presidente, o tipo de prefeito, a produção e o tamanho da terra. Pesquisa de mestrado em andamento; a classificação dos prefeitos é provisória.</p>
+          <span class="fonte">Fonte · TSE e IBGE</span>
+        </figure>
+
       </div>
     </section>
 
@@ -394,7 +405,7 @@ footer .verde{color:var(--verde)}
 
 <script>
 (function(){
-  var alvos=[].slice.call(document.querySelectorAll('.placa .quadro img, .placa .quadro video, .texto-destaque .capa img'));
+  var alvos=[].slice.call(document.querySelectorAll('.placa .quadro > img, .placa .quadro > video, .texto-destaque .capa img'));
   if(!alvos.length) return;
   var cena=document.createElement('div');
   cena.className='lupa';
