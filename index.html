@@ -107,6 +107,7 @@ em{font-style:italic;color:var(--grafite-2)}
 @media(min-width:800px){.abertura{grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,38px)}}
 .retrato{border:1px solid var(--linha);overflow:hidden;line-height:0}
 .retrato img{display:block;width:100%;height:auto}
+@media(max-width:799px){.retrato{width:min(46vw,220px)}}
 .assinatura{margin:clamp(34px,5vw,60px) 0 0}
 .assinatura img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 .assinatura .estreita{display:none}
@@ -218,9 +219,9 @@ footer .verde{color:var(--verde)}
     <a class="marca" href="/"><b>eko-ara</b><span>.com</span></a>
     <nav>
       <ul>
-        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#graficos">Gráficos</a></li>
         <li><a href="#escrita">Escrita</a></li>
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -248,45 +249,6 @@ footer .verde{color:var(--verde)}
         <span class="fonte">Fonte · Our World in Data</span>
       </figure>
     </div>
-
-    <div class="regua"></div>
-
-    <section id="sobre">
-      <div class="colunas">
-        <div>
-          <div class="bloco">
-            <span class="epoca">Início</span>
-            <p>Comecei a programar editando códigos em <strong>dBase e Clipper</strong> enquanto trabalhava em uma clínica, em uma época em que acessávamos o código-fonte com os sistemas rodando.</p>
-          </div>
-          <div class="bloco">
-            <span class="epoca">2000–2020 · Bancos</span>
-            <p>Entre 2000 e 2020, atuei no setor bancário com <strong>COBOL e DB2</strong>, desenvolvendo soluções modernas sobre plataformas legadas. Mais tarde, migrei para as ciências sociais e me especializei em sociologia.</p>
-            <p><em>Para unir essas duas trajetórias, cursei um <strong>MBA em Data Science</strong>.</em></p>
-          </div>
-          <div class="bloco">
-            <span class="epoca">Agora</span>
-            <p>Hoje, a combinação entre programação, dados e inteligência artificial abriu possibilidades inéditas para a produção de conhecimento. É exatamente nesse encontro entre <strong>tecnologia e pesquisa social</strong> que concentro meu trabalho.</p>
-          </div>
-          <div class="bloco">
-            <span class="epoca">Formação</span>
-            <p>Mais de <strong>20 anos de experiência em Tecnologia da Informação</strong>, com passagem por desenvolvimento de sistemas, gestão de projetos e planejamento operacional em empresas como <strong>Itaú Unibanco</strong> e <strong>BRQ</strong>.</p>
-            <p>Formação em <strong>Ciências Sociais e Políticas Públicas (UFG)</strong> e <strong>MBA em Data Science e Analytics (USP/Esalq)</strong>. Mestrando em Sociologia na UFG, aplicando métodos quantitativos à pesquisa política e social.</p>
-          </div>
-        </div>
-
-        <div id="contato">
-          <ul class="contatos">
-            <li><span class="rotulo">Email</span><a href="mailto:silva.mateus@gmail.com">silva.mateus@gmail.com</a></li>
-            <li><span class="rotulo">LinkedIn</span><a href="https://linkedin.com/in/matferr" target="_blank" rel="noopener">linkedin.com/in/matferr</a></li>
-            <li><span class="rotulo">GitHub</span><a href="https://github.com/cyber-salazar" target="_blank" rel="noopener">cyber-salazar</a></li>
-            <li><span class="rotulo">Instagram</span><a href="https://instagram.com/mateusfgoias" target="_blank" rel="noopener">@mateusfgoias</a></li>
-            <li><span class="rotulo">Substack</span><a href="https://substack.com/@mateusfgoias" target="_blank" rel="noopener">substack.com/@mateusfgoias</a></li>
-            <li><span class="rotulo">Lattes</span><a href="https://lattes.cnpq.br/9384522822427817" target="_blank" rel="noopener">lattes.cnpq.br</a></li>
-            <li><span class="rotulo">Cidade</span><span class="valor">Goiânia, GO</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
     <div class="regua"></div>
 
@@ -363,7 +325,6 @@ footer .verde{color:var(--verde)}
           <h3><a href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">A estética dos outros</a></h3>
           <p class="linha-fina">O PT, os memes e a captura dos extremos.</p>
           <p class="abre">André Singer escreveu que o subproletariado brasileiro quer mudança, não ruptura. Para quem vive sem reserva, a desordem é cara. Uma crise, uma greve, um surto de preços podem desfazer o que levou uma vida para juntar.</p>
-          <p class="sinopse">O lulismo entendeu essa demanda por ordem e a juntou à promessa de transformação, mas o presidencialismo de coalizão não tem rosto, e é aí que entra a imagem. O texto percorre os memes que põem Lula em pose de líder autoritário, entre estrelas vermelhas, louros romanos e iconografia soviética, e pergunta o que essa apropriação faz com os extremos. A hipótese é que ela funciona como válvula, gastando na forma parte da pressão por ruptura. A ressalva vem no fim, porque deslocar o símbolo não apaga a ideia que o sustenta, e a fascinação pela força ensina a desejá-la antes de perguntar para que serve.</p>
           <a class="ler" href="https://mateusferreiragoias.substack.com/p/a-estetica-dos-outros" target="_blank" rel="noopener">Ler no Substack ↗</a>
         </div>
       </article>
@@ -375,11 +336,49 @@ footer .verde{color:var(--verde)}
           <span class="selo">Monografia · Ciências Sociais, UFG · 2023</span>
           <h3><a href="nacao-e-conflito.pdf" target="_blank" rel="noopener">Nação e conflito</a></h3>
           <p class="linha-fina">Participação política e etnicidade nas câmaras municipais de Salvador, São Gabriel da Cachoeira e São Paulo.</p>
-          <p class="abre">O trabalho olha para quem se candidata e quem se elege nas câmaras municipais, com os dados de raça e cor do TSE de 2016 e 2020, os primeiros pleitos com declaração obrigatória. As três cidades foram escolhidas pelo perfil da população, indígena em São Gabriel da Cachoeira, negra em Salvador, e o maior colégio eleitoral do país em São Paulo.</p>
-          <p class="sinopse">O achado central está na comparação entre Salvador e São Paulo. Em Salvador, em 2020, foram 1.275 candidatos pretos e pardos contra 259 brancos, e ainda assim um candidato branco tinha mais que o dobro de chance de se eleger, 5,0% contra 2,4%. Em São Paulo, onde quem forma o grupo maior são os brancos, 1.196 contra 780, a distância é a mesma, 3,4% contra 1,5%. A inversão é o que sustenta o argumento, porque mostra que a diferença não vem do tamanho do grupo, e sim do que acontece antes da urna. A conclusão aponta para o acesso ao fundo partidário e eleitoral e para a desigualdade de renda, não para falta de candidatura. Os eleitos negros de 2020 se sustentaram sobretudo com recursos próprios e doações de pessoas físicas.</p>
+          <p class="abre">O trabalho olha para quem se candidata e quem se elege nas câmaras municipais, com os dados de raça e cor do TSE de 2016 e 2020, os primeiros pleitos com declaração obrigatória. Em Salvador, em 2020, foram 1.275 candidatos pretos e pardos contra 259 brancos, e ainda assim um candidato branco tinha mais que o dobro de chance de se eleger, 5,0% contra 2,4%.</p>
           <a class="ler" href="nacao-e-conflito.pdf" target="_blank" rel="noopener">Ler a monografia, 62 páginas ↗</a>
         </div>
       </article>
+    </section>
+
+    <div class="regua"></div>
+
+    <section id="sobre">
+      <div class="colunas">
+        <div>
+          <div class="bloco">
+            <span class="epoca">Início</span>
+            <p>Comecei a programar editando códigos em <strong>dBase e Clipper</strong> enquanto trabalhava em uma clínica, em uma época em que acessávamos o código-fonte com os sistemas rodando.</p>
+          </div>
+          <div class="bloco">
+            <span class="epoca">2000–2020 · Bancos</span>
+            <p>Entre 2000 e 2020, atuei no setor bancário com <strong>COBOL e DB2</strong>, desenvolvendo soluções modernas sobre plataformas legadas. Mais tarde, migrei para as ciências sociais e me especializei em sociologia.</p>
+            <p><em>Para unir essas duas trajetórias, cursei um <strong>MBA em Data Science</strong>.</em></p>
+          </div>
+          <div class="bloco">
+            <span class="epoca">Agora</span>
+            <p>Hoje, a combinação entre programação, dados e inteligência artificial abriu possibilidades inéditas para a produção de conhecimento. É exatamente nesse encontro entre <strong>tecnologia e pesquisa social</strong> que concentro meu trabalho.</p>
+          </div>
+          <div class="bloco">
+            <span class="epoca">Formação</span>
+            <p>Mais de <strong>20 anos de experiência em Tecnologia da Informação</strong>, com passagem por desenvolvimento de sistemas, gestão de projetos e planejamento operacional em empresas como <strong>Itaú Unibanco</strong> e <strong>BRQ</strong>.</p>
+            <p>Formação em <strong>Ciências Sociais e Políticas Públicas (UFG)</strong> e <strong>MBA em Data Science e Analytics (USP/Esalq)</strong>. Mestrando em Sociologia na UFG, aplicando métodos quantitativos à pesquisa política e social.</p>
+          </div>
+        </div>
+
+        <div id="contato">
+          <ul class="contatos">
+            <li><span class="rotulo">Email</span><a href="mailto:silva.mateus@gmail.com">silva.mateus@gmail.com</a></li>
+            <li><span class="rotulo">LinkedIn</span><a href="https://linkedin.com/in/matferr" target="_blank" rel="noopener">linkedin.com/in/matferr</a></li>
+            <li><span class="rotulo">GitHub</span><a href="https://github.com/cyber-salazar" target="_blank" rel="noopener">cyber-salazar</a></li>
+            <li><span class="rotulo">Instagram</span><a href="https://instagram.com/mateusfgoias" target="_blank" rel="noopener">@mateusfgoias</a></li>
+            <li><span class="rotulo">Substack</span><a href="https://substack.com/@mateusfgoias" target="_blank" rel="noopener">substack.com/@mateusfgoias</a></li>
+            <li><span class="rotulo">Lattes</span><a href="https://lattes.cnpq.br/9384522822427817" target="_blank" rel="noopener">lattes.cnpq.br</a></li>
+            <li><span class="rotulo">Cidade</span><span class="valor">Goiânia, GO</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <figure class="assinatura">
